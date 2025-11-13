@@ -1,0 +1,25 @@
+stages:
+  - deploy
+
+variables:
+  DEPLOY_USER: ${DEV_USER}
+  DEPLOY_HOST: ${DEV_HOST}
+  DEPLOY_PATH: /home/opagen/infrastructure
+
+before_script:
+  - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client git -y )'
+  - eval $(ssh-agent -s)
+  - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+  - mkdir -p ~/.ssh
+  - chmod 700 ~/.ssh
+  - ssh-keyscan $DEPLOY_HOST >> ~/.ssh/known_hosts
+
+deploy_monitoring:
+  stage: deploy
+  script:
+    - ssh ${DEV_USER}@$DEPLOY_HOST "mkdir -p $DEPLOY_PATH"
+    - scp -r ./infrastructure/* $DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/
+    - ssh $DEPLOY_USER@$DEPLOY_HOST "cd $DEPLOY_PATH && docker-compose -f docker-compose.monitoring.yml pull"
+    - ssh $DEPLOY_USER@$DEPLOY_HOST "cd $DEPLOY_PATH && docker-compose -f docker-compose.monitoring.yml up -d"
+  only:
+    - main

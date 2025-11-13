@@ -1,0 +1,30 @@
+version: "3.3"
+
+services:
+  backend:
+    image: gitlab.praktikum-services.ru:5050/std-038-17/momostore/momo-backend:latest
+    container_name: backend
+    environment:
+      VIRTUAL_HOST: backend
+    restart: always    
+    networks:
+      - momo_network
+  
+  frontend:
+    image: gitlab.praktikum-services.ru:5050/std-038-17/momostore/momo-frontend:latest
+    container_name: frontend
+    environment:
+      - DEFAULT_HOST=frontend
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+    ports:
+      - "80:80"
+    restart: always
+    networks:
+      - momo_network
+    depends_on:
+      - backend
+
+networks:
+  momo_network:
+    external: true

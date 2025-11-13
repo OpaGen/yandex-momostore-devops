@@ -1,0 +1,8 @@
+#cloud-config
+users:
+  - name: rdw
+    groups: sudo
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    ssh-authorized-keys:
+      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCW1UOxpfKo3IHJD9st+nG/XVVarQRMkiMv8yUnxHRX93t+EblAncPcoutJ6+bl2GJ3sAELK6M2RgVgU+PrJZwQE3PUoLLfLz2f+rTLFTxaTlBniOp7cLQ++l+meDFW8fHQiDG5asdKz4HzKIEdK3tXkXrL7s0Z+XeISy+7A4JIWQHJwPThEo8xs6F9P07xK0GaM3tjjV93eLhzc6bJTnaFBakaLUiaYeCaBqEnNnEuxTi/RJ78mvfPf6R3frgTl008/+HKG0J5x34zHCE6KDA8DNcdxRmzTch0+4gKAP2upvl6ypMbw27XfVV/lsYii9NolTvbWEZd7bH7qp/bhfkJMpXsbav/9emXzh72iMgt7hAVd7HiR2GrMm4QG0m1WtJ4sEdacgHBbFXnnYq4JNvC2vCXyV3OQ2b9N4D1bN9s4HVmucOtTyhA9n7ee3eYhaBmGvH8pUO7A6MJ5FF934zXUweEZSAmxL2CtLfLwCbMGpIjIvdXMANJE5342UQruDk= student@rdw-serv
